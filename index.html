@@ -217,10 +217,35 @@
   }
   footer b { color: #fff; }
 
+  /* ===== 口径说明与规划标识（2026-12-27 口径修订新增） ===== */
+  .notice {
+    background: #fff8e6; border-bottom: 1px solid #f2dfae; color: #6b5a20;
+    font-size: 13.5px; line-height: 1.75; padding: 12px 0;
+  }
+  .notice b { color: #8a6d0b; }
+  .tag-plan {
+    display: inline-block; font-size: 11px; font-weight: 700; color: #8a6d0b;
+    background: #fff4d6; border: 1px solid #f0dca8; border-radius: 6px;
+    padding: 1px 7px; margin-left: 8px; vertical-align: middle; letter-spacing: .5px;
+  }
+  .chip.plan { background: #fff8e6; border-color: #f0dca8; color: #8a6d0b; font-weight: 600; }
+  .mod > .tag-plan { align-self: flex-start; margin-left: 0; margin-top: 2px; }
+  .flow-title .tag-plan { align-self: center; }
+  .tech-split { display: grid; grid-template-columns: 1fr 1.6fr; gap: 22px; align-items: start; }
+  .tech-col {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 24px; box-shadow: var(--shadow);
+  }
+  .tech-col h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+  .tech-col p { font-size: 13.5px; color: var(--ink-2); }
+  .tech-col p + p { margin-top: 10px; }
+  .tech-split .tech-grid { grid-template-columns: repeat(2, 1fr); }
+
   @media (max-width: 900px) {
     .stats-grid { grid-template-columns: repeat(2, 1fr); }
     .mods-grid { grid-template-columns: 1fr 1fr; }
     .tech-grid { grid-template-columns: 1fr 1fr; }
+    .tech-split { grid-template-columns: 1fr; }
     .layer { flex-direction: column; }
     .layer .tag { flex: none; padding: 12px; }
     .flow-steps { flex-direction: column; gap: 10px; }
@@ -236,22 +261,31 @@
 </head>
 <body>
 
+<!-- ============ 口径说明（2026-12-27 修订） ============ -->
+<div class="notice">
+  <div class="wrap">
+    <b>口径说明：</b>本页分为「<b>规划中方案</b>」与「<b>已实现能力</b>」两部分。凡标注「规划中」的技术栈、架构分层、业务模块、流程与数量指标，均为立项阶段规划内容，<b>不代表当前生产版本</b>；「已实现能力」一栏仅陈述已上线的业务范围，不列具体技术选型。<br>
+    如需以实际运行版本为准，请以产品方确认的交付清单为准。本页口径修订于 2026-12-27。
+  </div>
+</div>
+
 <!-- ============ Hero ============ -->
 <div class="hero">
   <div class="wrap">
-    <div class="hero-badge">⚡ 私有化部署 · 数据不出内网</div>
+    <div class="hero-badge">⚡ 规划部署形态：本地化私有部署</div>
     <h1>前锋电器进销存管理系统
       <span class="sub">含渠道终端态势分析感知</span>
     </h1>
-    <p class="lead">面向集团多组织（工厂 + 经销商 + 分销商）的厨卫电器行业进销存与渠道经营平台，
-      覆盖采购、销售、库存、服务、返利、财务与渠道态势感知全链路，支持 SN 全生命周期追溯与 T+21 智能预测。</p>
+    <p class="lead">面向集团多组织（工厂 + 经销商 + 分销商）的厨卫电器行业进销存与渠道经营<b>规划方案</b>：
+      规划覆盖采购、销售、库存、服务、返利、财务与渠道态势感知全链路，规划支持 SN 全生命周期追溯与 T+21 智能预测。
+      以下能力均为规划中，当前生产版本的实际范围见「已实现能力」。</p>
     <div class="hero-tags">
-      <span>🏭 集团多组织</span>
-      <span>🧾 采购三级审核</span>
-      <span>📦 FIFO + SN 追溯</span>
-      <span>🗺️ 行政区划四级矢量地图</span>
-      <span>📈 T+21 销售预测</span>
-      <span>💰 返利兑现闭环</span>
+      <span>🏭 集团多组织（规划中）</span>
+      <span>🧾 采购三级审核（规划中）</span>
+      <span>📦 FIFO + SN 追溯（规划中）</span>
+      <span>🗺️ 行政区划四级矢量地图（规划中）</span>
+      <span>📈 T+21 销售预测（规划中）</span>
+      <span>💰 返利兑现闭环（规划中）</span>
     </div>
   </div>
 </div>
@@ -260,10 +294,10 @@
 <div class="stats">
   <div class="wrap">
     <div class="stats-grid">
-      <div class="stat"><div class="num">9<small> 大</small></div><div class="label">业务功能模块</div></div>
-      <div class="stat"><div class="num">11<small> 种</small></div><div class="label">角色 RBAC 权限</div></div>
-      <div class="stat"><div class="num">44<small> 张</small></div><div class="label">数据库业务表</div></div>
-      <div class="stat"><div class="num">4<small> 级</small></div><div class="label">行政区划下钻（省→市→区县→乡镇街道）</div></div>
+      <div class="stat"><div class="num">9<small> 大</small></div><div class="label">业务功能模块<span class="tag-plan">规划中</span></div></div>
+      <div class="stat"><div class="num">11<small> 种</small></div><div class="label">角色 RBAC 权限<span class="tag-plan">规划中</span></div></div>
+      <div class="stat"><div class="num">44<small> 张</small></div><div class="label">数据库业务表<span class="tag-plan">规划中</span></div></div>
+      <div class="stat"><div class="num">4<small> 级</small></div><div class="label">行政区划下钻（省→市→区县→乡镇街道）<span class="tag-plan">规划中</span></div></div>
     </div>
   </div>
 </div>
@@ -273,13 +307,14 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="kicker">Architecture</span>
-      <h2>系统总体架构</h2>
-      <p>前后端分离 + 多模块微服务化分层，Docker Compose 一键部署，Nginx 统一接入。</p>
+      <h2>系统总体架构<span class="tag-plan">规划中</span></h2>
+      <p>以下为立项规划的架构方案：前后端分离 + 多模块分层，规划以容器编排一键部署、统一接入层对外服务。</p>
     </div>
     <div class="arch-layers">
       <div class="layer">
         <div class="tag c1">接入层</div>
         <div class="items">
+          <span class="chip plan">规划中</span>
           <span class="chip">🖥️ PC 管理后台（Vue3 + Element Plus）</span>
           <span class="chip">📊 态势大屏（ECharts 离线地图）</span>
           <span class="chip">📱 移动采集端（uni-app 扫码）</span>
@@ -288,6 +323,7 @@
       <div class="layer">
         <div class="tag c2">网关与安全</div>
         <div class="items">
+          <span class="chip plan">规划中</span>
           <span class="chip">🔐 JWT 认证 + Spring Security</span>
           <span class="chip">👥 RBAC 角色权限</span>
           <span class="chip">🏢 组织树行级数据隔离</span>
@@ -297,6 +333,7 @@
       <div class="layer">
         <div class="tag c3">业务服务层</div>
         <div class="items">
+          <span class="chip plan">规划中</span>
           <span class="chip">qf-system 系统管理</span>
           <span class="chip">qf-base 基础资料</span>
           <span class="chip">qf-purchase 采购</span>
@@ -310,13 +347,15 @@
       <div class="layer">
         <div class="tag c4">数据层</div>
         <div class="items">
-          <span class="chip">🐬 MySQL 8（44 张业务表）</span>
+          <span class="chip plan">规划中</span>
+          <span class="chip">🐬 MySQL 8（规划业务表）</span>
           <span class="chip">⚡ Redis 缓存</span>
         </div>
       </div>
       <div class="layer">
         <div class="tag c5">运行环境</div>
         <div class="items">
+          <span class="chip plan">规划中</span>
           <span class="chip">🐳 Docker Compose</span>
           <span class="chip">🌐 Nginx 反向代理</span>
           <span class="chip">🖥️ 本地化私有部署</span>
@@ -331,8 +370,8 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="kicker">Modules</span>
-      <h2>九大业务模块</h2>
-      <p>各模块职责清晰、边界独立，按业务域划分，支撑完整进销存闭环与渠道经营分析。</p>
+      <h2>九大业务模块<span class="tag-plan">规划中</span></h2>
+      <p>以下为规划中的模块划分，各模块职责与边界尚在规划阶段，实际交付范围以产品方确认清单为准。</p>
     </div>
     <div class="mods-grid">
 
@@ -340,19 +379,21 @@
         <div class="icon ic-1">👥</div>
         <h3>系统管理</h3>
         <div class="en">SYSTEM · 认证与权限</div>
+        <span class="tag-plan">规划中</span>
         <ul>
           <li>用户 / 角色 / 菜单 / 组织管理</li>
           <li>JWT 登录认证与令牌刷新</li>
           <li>11 角色 RBAC + 组织树行级隔离</li>
           <li>字段级权限，成本价按角色脱敏</li>
         </ul>
-        <div class="hl"><span>11 角色 · 9 演示账号</span></div>
+        <div class="hl"><span>11 角色 · 9 演示账号（规划）</span></div>
       </div>
 
       <div class="mod">
         <div class="icon ic-2">🗂️</div>
         <h3>基础资料</h3>
         <div class="en">BASE · 主数据</div>
+        <span class="tag-plan">规划中</span>
         <ul>
           <li>商品档案（型号 / 规格 / 成本价）</li>
           <li>经销商 / 分销商 / 终端网点</li>
@@ -366,6 +407,7 @@
         <div class="icon ic-3">🧾</div>
         <h3>采购管理</h3>
         <div class="en">PURCHASE · 三级审核</div>
+        <span class="tag-plan">规划中</span>
         <ul>
           <li>经销商提交 → 业务经理审核 → 订单审核专员终审</li>
           <li>终审可录返利兑现 / 折扣，冲减采购应付</li>
@@ -379,19 +421,21 @@
         <div class="icon ic-4">🛒</div>
         <h3>销售管理</h3>
         <div class="en">SALES · 订单</div>
+        <span class="tag-plan">规划中</span>
         <ul>
           <li>销售订单开单与状态流转</li>
           <li>经销商 / 终端多渠道出单</li>
           <li>订单关联出库与应收结算</li>
           <li>销售数据沉淀为态势与预测源</li>
         </ul>
-        <div class="hl"><span>264 笔历史订单演示数据</span></div>
+        <div class="hl"><span>264 笔历史订单演示数据（规划）</span></div>
       </div>
 
       <div class="mod">
         <div class="icon ic-5">📦</div>
         <h3>库存管理</h3>
         <div class="en">STOCK · FIFO + SN</div>
+        <span class="tag-plan">规划中</span>
         <ul>
           <li>FIFO 批次成本自动结转</li>
           <li>SN 序列号全生命周期追溯</li>
@@ -405,6 +449,7 @@
         <div class="icon ic-6">🔧</div>
         <h3>服务管理</h3>
         <div class="en">SERVICE · 安装维修</div>
+        <span class="tag-plan">规划中</span>
         <ul>
           <li>安装 / 维修工单管理</li>
           <li>三包配件领用与核销</li>
@@ -418,6 +463,7 @@
         <div class="icon ic-7">💰</div>
         <h3>财务与返利</h3>
         <div class="en">FINANCE · 结算</div>
+        <span class="tag-plan">规划中</span>
         <ul>
           <li>应收账款 / 应付账款管理</li>
           <li>返利政策配置与余额台账</li>
@@ -431,6 +477,7 @@
         <div class="icon ic-8">🗺️</div>
         <h3>渠道态势感知</h3>
         <div class="en">SITUATIONAL · 分析预警</div>
+        <span class="tag-plan">规划中</span>
         <ul>
           <li>行政区域四级矢量地图（真实 GeoJSON 轮廓）</li>
           <li>经销商点击钻取进销存、空白区域识别</li>
@@ -444,6 +491,7 @@
         <div class="icon ic-9">📱</div>
         <h3>移动采集端</h3>
         <div class="en">MOBILE · uni-app</div>
+        <span class="tag-plan">规划中</span>
         <ul>
           <li>uni.scanCode 调用摄像头 / 扫码枪</li>
           <li>出库扫码实时后端校验（在库 / 库房 / 型号 / 防重）</li>
@@ -462,12 +510,12 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="kicker">Workflow</span>
-      <h2>核心业务流程</h2>
-      <p>四条关键链路贯穿系统，支撑业务闭环与经营决策。</p>
+      <h2>核心业务流程<span class="tag-plan">规划中</span></h2>
+      <p>以下四条链路为规划中的目标流程，当前生产版本的实际流程以交付确认为准。</p>
     </div>
 
     <div class="flow-item">
-      <div class="flow-title"><div class="no">1</div><h3>采购三级审核 + 返利兑现</h3></div>
+      <div class="flow-title"><div class="no">1</div><h3>采购三级审核 + 返利兑现</h3><span class="tag-plan">规划中</span></div>
       <div class="flow-steps">
         <div class="step"><div class="s-title">经销商</div><div class="s-desc">提交采购订单</div></div>
         <div class="arrow">→</div>
@@ -480,7 +528,7 @@
     </div>
 
     <div class="flow-item">
-      <div class="flow-title"><div class="no">2</div><h3>SN 全生命周期追溯</h3></div>
+      <div class="flow-title"><div class="no">2</div><h3>SN 全生命周期追溯</h3><span class="tag-plan">规划中</span></div>
       <div class="flow-steps">
         <div class="step"><div class="s-title">采购入库</div><div class="s-desc">SN 绑定批次</div></div>
         <div class="arrow">→</div>
@@ -493,7 +541,7 @@
     </div>
 
     <div class="flow-item">
-      <div class="flow-title"><div class="no">3</div><h3>经销商评估（四维度加权 + 三级审批）</h3></div>
+      <div class="flow-title"><div class="no">3</div><h3>经销商评估（四维度加权 + 三级审批）</h3><span class="tag-plan">规划中</span></div>
       <div class="flow-steps">
         <div class="step"><div class="s-title">四维度</div><div class="s-desc">进货任务 40% + 主动营销 20% + 同比增长 20% + 业务经理考评 20%</div></div>
         <div class="arrow">→</div>
@@ -506,7 +554,7 @@
     </div>
 
     <div class="flow-item">
-      <div class="flow-title"><div class="no">4</div><h3>态势感知 + 智能决策</h3></div>
+      <div class="flow-title"><div class="no">4</div><h3>态势感知 + 智能决策</h3><span class="tag-plan">规划中</span></div>
       <div class="flow-steps">
         <div class="step"><div class="s-title">数据汇聚</div><div class="s-desc">进销存 + 终端 + 行政区划</div></div>
         <div class="arrow">→</div>
@@ -525,9 +573,18 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="kicker">Tech Stack</span>
-      <h2>技术栈</h2>
+      <h2>技术栈<span class="tag-plan">已实现 / 规划中 分区</span></h2>
     </div>
-    <div class="tech-grid">
+    <div class="tech-split">
+      <div class="tech-col">
+        <h3>已实现能力<span class="tag-plan">已实现</span></h3>
+        <p>当前已上线版本提供进销存核心业务能力，具体模块清单待产品方确认后补充。</p>
+        <p>为避免与生产版本产生口径偏差，本栏不列具体技术选型、模块名、版本号与表数量。</p>
+      </div>
+      <div class="tech-col">
+        <h3>规划中技术方案<span class="tag-plan">规划中</span></h3>
+        <p>以下为立项阶段的技术选型规划，尚未代表当前生产实现。</p>
+        <div class="tech-grid">
       <div class="tech"><div class="t-icon">☕</div><div class="t-name">Spring Boot 3.2</div><div class="t-desc">多模块 Maven 工程</div></div>
       <div class="tech"><div class="t-icon">🗄️</div><div class="t-name">MyBatis-Plus 3.5</div><div class="t-desc">ORM 持久层</div></div>
       <div class="tech"><div class="t-icon">🐬</div><div class="t-name">MySQL 8 + Redis</div><div class="t-desc">关系库 + 缓存</div></div>
@@ -536,6 +593,8 @@
       <div class="tech"><div class="t-icon">📊</div><div class="t-name">ECharts 离线地图</div><div class="t-desc">态势大屏矢量渲染</div></div>
       <div class="tech"><div class="t-icon">📱</div><div class="t-name">uni-app</div><div class="t-desc">移动扫码采集端</div></div>
       <div class="tech"><div class="t-icon">🐳</div><div class="t-name">Docker + Nginx</div><div class="t-desc">一键部署与接入</div></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -545,8 +604,8 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="kicker">RBAC</span>
-      <h2>11 种角色权限</h2>
-      <p>按岗位精细授权，配合组织树实现数据隔离与字段级脱敏。</p>
+      <h2>11 种角色权限<span class="tag-plan">规划中</span></h2>
+      <p>以下 11 种角色为规划中的权限模型；当前生产版本的角色划分与授权方式以交付确认为准。</p>
     </div>
     <div class="roles">
       <span class="role"><span class="r-dot"></span>系统管理员</span>
@@ -566,8 +625,9 @@
 
 <footer>
   <div class="wrap">
-    <b>前锋电器进销存管理系统</b>（含渠道终端态势分析感知） · 本地化私有部署 · 数据不出内网<br>
-    模块功能可视化介绍 · 生成于 2026-11-06
+    <b>前锋电器进销存管理系统</b>（含渠道终端态势分析感知） · 规划部署形态：本地化私有部署（数据不出内网为规划目标）<br>
+    本页为立项规划方案的模块功能可视化介绍：标注「规划中」的内容均未代表当前生产版本，已上线能力以产品方确认清单为准。<br>
+    模块功能可视化介绍 · 生成于 2026-11-06 · 口径修订于 2026-12-27
   </div>
 </footer>
 
